@@ -1,6 +1,6 @@
 {
   "name": "agentflow-scaffold",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Markdown-first workflow scaffold for AI coding agents",
   "main": "index.js",
   "scripts": {
