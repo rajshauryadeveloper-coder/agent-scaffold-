@@ -2,35 +2,50 @@
 type: worklog
 status: active
 branch: <branch-name>
-created: 2026-08-31T15:40:26Z
+created: 2026-08-31T16:40:51Z
 tags: []
 ---
 
-# Worklog: <branch-name>
+# Worklog: [Insert Task Title]
 
-The single file that captures the essence of this task.  Sub-directories
-(`attempts/`, `artifacts/`) are created on demand by the skills.
+> **NOTE:** Sub-directories `attempts/` and `artifacts/` are created on demand by skill scripts to store detailed execution traces, test outputs, and diffs. Do not put massive logs directly in this file.
 
 ## Status
+**active** - Not started. (Valid states: active, paused, completed, abandoned, escalated)
 
-Active — not started.
+## Origin Prompt
+[Link to Prompt File](../prompts/your_prompt.md)
 
-## Origin prompt
+## Plan
+[Link to Plan File](../plans/your_plan.md)
 
-<!-- Link to the prompt that started this task. -->
+## Current Stage
+**implement**
+*(Valid stages: plan | implement | test | review | merging | merged | abandoned | escalated)*
 
-## What was done
+## What Was Done
+*(Updated by each skill's `post_complete.sh` or by the agent directly before chaining)*
 
-<!-- Updated by each skill after completion. -->
+- **[YYYY-MM-DD HH:MM]** Initiated plan skill. Created initial scaffold and scope.
+- **[YYYY-MM-DD HH:MM]** Transitioned to implement. Writing core modules.
+- *(Agent: append chronological updates here...)*
 
-## Current stage
+## Metrics
 
-<!-- implement | test | review | merging | merged | abandoned | escalated -->
+| Stage | Attempts | Outcome | Notes |
+| --- | --- | --- | --- |
+| `plan` | 1 | Success | Plan approved automatically. |
+| `implement` | 2 | Ongoing | First attempt failed linting, retrying. |
+| `test` | 0 | Pending | - |
+| `review` | 0 | Pending | - |
 
 ## Outcome
-
-<!-- Final result once the worklog closes. -->
+*(To be filled when task is completed or escalated)*
+**[Pending / Merged / Escalated]**
+Brief summary of the final state, root cause of escalation, or success metrics.
 
 ## Artifacts
-
-<!-- Links to diffs, test logs, review notes in artifacts/. -->
+*(Link to files generated during execution)*
+- [Initial Diff](artifacts/initial_implementation.patch)
+- [Test Coverage Report](artifacts/coverage_run_1.txt)
+- [Review Notes](artifacts/review_feedback.md)

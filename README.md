@@ -1,83 +1,118 @@
-# agentflow-scaffold
+# AgentFlow
+*A markdown-first lifecycle and execution orchestrator for autonomous AI agents.*
 
-Markdown-first workflow scaffold for AI coding agents. Drop a `.agentflow/` layer into any repository to give agents a structured path from implementation through testing, review, and merge.
+![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-active-success)
 
-## What it does
+## What AgentFlow Solves
 
-AgentFlow is **repository-local**, **markdown-first**, and **agent-agnostic**. It does not run your code or call an LLM — it defines conventions, skills, and worklogs so coding agents follow a repeatable lifecycle:
+Unstructured agent execution is chaotic. When AI agents write code without strict boundaries, they easily get lost in infinite loops, overwrite working solutions, and leave behind undocumented messes. Current frameworks either obscure the agent's reasoning inside opaque API calls or provide zero structure, expecting the LLM to somehow manage the entire software development lifecycle (SDLC) flawlessly on its own.
 
+AgentFlow solves this by forcing agents to follow a **markdown-first lifecycle**. Instead of raw conversational loops, the agent's entire workflow is externalized into version-controlled markdown files. Every plan, attempt, test result, and review is documented. Skills are chained explicitly. 
+
+If an agent fails a task, it doesn't just guess again; it reads its `WORKLOG`, analyzes the error, increments an attempt counter, and iterates deliberately. This provides observability, deterministic limits, and a natural way for human developers to audit and intervene.
+
+## Lifecycle Diagram
+
+```ascii
+ [Prompt] 
+    │
+    ▼
+ ┌─────────────┐        ┌─────────────┐
+ │  Plan       │───────▶│  Implement  │
+ └─────────────┘        └─────────────┘
+                              │
+                              ▼
+ ┌─────────────┐        ┌─────────────┐
+ │  Review     │◀───────│  Test       │
+ └─────────────┘        └─────────────┘
+    │                         │
+    ▼ (Fail) ─────────────────┘
+    │
+    ▼ (Pass)
+ ┌─────────────┐
+ │  Merge      │
+ └─────────────┘
 ```
-implement → test → review → merge
-               ↑        ↑
-               └────────┘  (retry on failure)
-```
-
-The scaffold includes:
-
-- **Skills** — `implement`, `test`, `review`, `document`, `postmortem`
-- **Worklogs** — per-branch task history with attempt files and artifacts
-- **Plans & prompts** — timestamped plans and human-authored task prompts
-- **External docs** — import docs from other repos via `sources.yaml` and sparse git checkout
-- **Parallel dispatch** — DAG-based sub-agent fan-out for splittable tasks
 
 ## Quick start
 
-Scaffold `.agentflow/` in the current repository:
+Scaffold `.agentflow/` in your current repository using NPX (Zero installation required):
 
 ```bash
-python scaffold_agentflow.py init
+npx agentflow-scaffold --all
 ```
 
-Or target another repo:
+The CLI is interactive! If you run `npx agentflow-scaffold`, it will ask you what you want to download. You can also specify exact configurations via flags:
 
 ```bash
-python scaffold_agentflow.py init /path/to/your-repo
+# Download only core files + specific skills
+npx agentflow-scaffold --skills=implement,test,review
+
+# Download exact files only
+npx agentflow-scaffold --files=WORKFLOW.md,AGENTFLOW.md
 ```
 
-Other commands:
+*(Note: We also retain a Python version `scaffold_agentflow.py` for legacy usage).*
 
-```bash
-python scaffold_agentflow.py new-worklog  feature/my-branch
-python scaffold_agentflow.py new-plan      add-auth-module
-python scaffold_agentflow.py sync-sources  # requires PyYAML
-```
+## What's Included
 
-After `init`, point your agent at `.agentflow/AGENTFLOW.md` — that is the entry point.
+| Component | Purpose |
+| --- | --- |
+| `AGENTFLOW.md` | Entry point and catalog of all agent behaviors. |
+| `WORKFLOW.md` | The state machine engine detailing stages, transitions, and limits. |
+| `AGENT_CONTEXT.md` | The universal context loaded by agents before starting any work. |
+| `/skills/` | The modular toolbelt for the agent. Each skill runs one stage. |
+| `/prompts/` | User-authored requests detailing the feature/bug to solve. |
+| `/worklogs/` | Agent-authored execution state, keeping track of attempts and outcomes. |
 
-## Repository layout
+## `.agentflow/` Structure
 
-| Path | Purpose |
-|------|---------|
-| `scaffold_agentflow.py` | CLI that generates and manages the `.agentflow/` structure |
-| `.agentflow/` | Example scaffold (15 markdown files + `sources.yaml`) |
-| `AGENTFLOW_DESIGN.md` | v3 design notes — rationale, file-tree collapse, dispatch schema |
-
-## `.agentflow/` structure
-
-```
+```text
 .agentflow/
-├── AGENTFLOW.md          ← start here
-├── WORKFLOW.md            ← stage sequence, retries, parallel dispatch
-├── AGENT_CONTEXT.md       ← project orientation for a fresh agent session
-├── sources.yaml           ← external repo docs to import
-├── plans/                 ← timestamped implementation plans
-├── prompts/               ← human-authored task prompts
-├── skills/                ← one .md per skill
-├── worklogs/              ← one folder per feature branch / task
-├── postmortems/           ← workflow-wide lessons learned
-└── docs-generated/        ← output of the documentation skill
+├── AGENTFLOW.md         # The main entry point
+├── WORKFLOW.md          # State machine and transition rules
+├── AGENT_CONTEXT.md     # Project-specific context
+├── skills/              # Skill definitions (FOLDERS)
+│   ├── plan/
+│   │   ├── SKILL.md     # Instructions & chain_to
+│   │   ├── scripts/     # Skill-specific helpers
+│   │   └── references/  # Supplemental docs
+│   ├── implement/
+│   ├── test/
+│   ├── review/
+│   └── document/
+├── plans/               # Agent-generated execution plans
+├── prompts/             # User-authored task inputs
+├── worklogs/            # State tracking per branch
+│   ├── attempts/        # Created on demand
+│   └── artifacts/       # Created on demand
+├── docs-generated/      # Agent-generated system documentation
+└── postmortems/         # Rollup of completed or failed tasks
 ```
+
+## Skill Chaining
+
+AgentFlow uses a **Chained Skill Architecture**. Instead of a monolithic loop, the agent executes specialized skills sequentially. The transition is governed by the `chain_to` field in each skill's `SKILL.md` frontmatter. For example, `skills/plan/SKILL.md` declares `chain_to: skills/implement/SKILL.md`. This allows the orchestrator to automatically hand off execution from planning to implementation, isolating responsibilities.
+
+## Extending the Scaffold
+
+To add new capabilities:
+1. **New Skills**: Create a new folder in `skills/` (e.g., `skills/deploy/`). Add a `SKILL.md` with instructions, a `chain_to` directive, and any helper scripts in `skills/deploy/scripts/`.
+2. **New Reference Material**: Add `.md` files to `skills/<name>/references/` for agents to read when executing that skill.
+3. **New Scripts**: Add `.sh` or `.py` files to `skills/<name>/scripts/` to give the agent automated tools for its task.
 
 ## Requirements
 
-- Python 3.12+
-- Standard library only for `init`, `new-worklog`, and `new-plan`
-- [PyYAML](https://pyyaml.org/) for `sync-sources`
+- A markdown-aware AI agent system (e.g., Antigravity, OpenHands)
+- Bash-compatible shell for executing skill scripts
+- Git (for branch and rollback management)
 
 ## Design
 
-See [AGENTFLOW_DESIGN.md](AGENTFLOW_DESIGN.md) for the full v3 design: token-efficient file layout, YAML frontmatter on every markdown file, external documentation import, and parallel sub-agent dispatch.
+For a deep dive into the architectural decisions and invariant guarantees, see [AGENTFLOW_DESIGN.md](AGENTFLOW_DESIGN.md) (if present) or refer to the `WORKFLOW.md`.
 
-## License
+## Contributing
 
-Add a license file if you plan to open-source or distribute this scaffold.
+**Sync Invariant Note**: When modifying the `.agentflow/` directory, ensure that changes to `WORKFLOW.md` state transitions are accurately reflected in the corresponding `chain_to` links in `SKILL.md` files. State must remain perfectly synchronized across the scaffold.

@@ -1,0 +1,27 @@
+{
+  "name": "agentflow-scaffold",
+  "version": "1.0.0",
+  "description": "Markdown-first workflow scaffold for AI coding agents",
+  "main": "index.js",
+  "scripts": {
+    "build": "python3 scaffold_agentflow.py init"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajshauryadeveloper-coder/agent-scaffold-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rajshauryadeveloper-coder/agent-scaffold-/issues"
+  },
+  "homepage": "https://github.com/rajshauryadeveloper-coder/agent-scaffold-#readme",
+  "dependencies": {
+    "inquirer": "^8.2.7"
+  },
+  "bin": {
+    "agentflow": "bin/cli.js"
+  }
+}
