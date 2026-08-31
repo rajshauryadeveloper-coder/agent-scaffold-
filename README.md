@@ -38,20 +38,20 @@ If an agent fails a task, it doesn't just guess again; it reads its `WORKLOG`, a
 
 ## Quick start
 
-Scaffold `.agentflow/` in your current repository using NPX (Zero installation required):
+Scaffold `.agentflow/` in your current repository using NPX directly from GitHub (Zero installation required):
 
 ```bash
-npx agentflow-scaffold --all
+npx github:rajshauryadeveloper-coder/agent-scaffold- --all
 ```
 
-The CLI is interactive! If you run `npx agentflow-scaffold`, it will ask you what you want to download. You can also specify exact configurations via flags:
+The CLI is interactive! If you run `npx github:rajshauryadeveloper-coder/agent-scaffold-`, it will ask you what you want to download. You can also specify exact configurations via flags:
 
 ```bash
 # Download only core files + specific skills
-npx agentflow-scaffold --skills=implement,test,review
+npx github:rajshauryadeveloper-coder/agent-scaffold- --skills=implement,test,review
 
 # Download exact files only
-npx agentflow-scaffold --files=WORKFLOW.md,AGENTFLOW.md
+npx github:rajshauryadeveloper-coder/agent-scaffold- --files=WORKFLOW.md,AGENTFLOW.md
 ```
 
 *(Note: We also retain a Python version `scaffold_agentflow.py` for legacy usage).*
