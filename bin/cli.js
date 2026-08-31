@@ -35,7 +35,11 @@ function writeFiles(keys, targetDir = '.') {
         console.log(`  created .agentflow/${key}`);
         count++;
     }
-    console.log(`\nDone. ${count} files written.`);
+    console.log(`\n✅ Done! ${count} files written to .agentflow/\n`);
+    console.log(`🚀 NEXT STEPS:`);
+    console.log(`1. Edit .agentflow/AGENT_CONTEXT.md to define your tech stack and rules.`);
+    console.log(`2. Write your task inside a new file in .agentflow/prompts/`);
+    console.log(`3. Prompt your AI Agent to read .agentflow/AGENTFLOW.md and start the task!`);
 }
 
 function getAllKeys() {

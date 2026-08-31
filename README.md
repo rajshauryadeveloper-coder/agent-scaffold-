@@ -56,6 +56,16 @@ npx agentflow-scaffold --files=WORKFLOW.md,AGENTFLOW.md
 
 *(Note: We also retain a Python version `scaffold_agentflow.py` for legacy usage).*
 
+## Next Steps (How to use this)
+
+Once you have scaffolded the `.agentflow/` directory into your project, here is how you and your AI agent actually use it:
+
+1. **Configure Context**: Open `.agentflow/AGENT_CONTEXT.md` and fill in your project's tech stack, build commands, and any overarching rules.
+2. **Write a Prompt**: Create a new markdown file in `.agentflow/prompts/` (e.g., `my_feature.md`) detailing the task you want the agent to accomplish.
+3. **Kickoff the Agent**: Point your AI coding agent (e.g. Cline, Antigravity, OpenHands, Aider) at the entry point and your prompt. For example:
+   > *"Read `.agentflow/AGENTFLOW.md` to understand the workflow. Then, execute the task described in `.agentflow/prompts/my_feature.md`."*
+4. **Watch it Work**: The agent will automatically read the workflow rules, create a plan in `plans/`, write code, test it, and document everything in a `worklogs/` folder.
+
 ## What's Included
 
 | Component | Purpose |
