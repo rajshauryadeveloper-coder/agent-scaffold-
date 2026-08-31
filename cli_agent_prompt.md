@@ -1,0 +1,5 @@
+Your task is to review the two files in the codebase, [scaffold_agentflow.py](scaffold_agentflow.py) and [AGENTFLOW_DESIGN.md](AGENTFLOW_DESIGN.md), and understand the project’s context. Based on that review, provide the best suggestions for improving the workflow. Aim to simplify the process while maintaining quality and optimizing token usage.
+
+If I approve the suggestions, you can update the Python script and the documentation. For now, we don’t need real content in the markdown files; sample content is sufficient.
+
+The solution must be able to reference a `git clone` command to import documentation files from another codebase, always preserving context about where to find relevant code. It should also support extreme parallelization with sub‑agents and retain only the necessary, important items in the workflow directory.
